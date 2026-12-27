@@ -153,7 +153,7 @@ docker pull ghcr.io/codebymitch/titanbot:main
 
 ### AI chat
 
-With `OPENAI_API_KEY` set, the bot replies to direct messages and to @mentions or replies in servers. It remembers the last 10 exchanges per person and channel for 30 minutes (in memory, so a restart clears it). Set `OPENAI_MODEL` to change the model (default `gpt-6-luna`), `CHAT_SYSTEM_PROMPT` to change its personality, and `OPENAI_BASE_URL` to use another OpenAI-compatible provider.
+With `OPENAI_API_KEY` set, the bot replies to direct messages and to @mentions or replies in servers. It remembers the last 10 exchanges per person and channel for 30 minutes (in memory, so a restart clears it). Set `OPENAI_MODEL` to change the model (default `gpt-6-luna`), `CHAT_SYSTEM_PROMPT` to replace its default personality (a serious, polite library director who sometimes asks about humans), and `OPENAI_BASE_URL` to use another OpenAI-compatible provider.
 
 <a name="manual-installation-steps"></a>
 ## Manual Installation Steps
