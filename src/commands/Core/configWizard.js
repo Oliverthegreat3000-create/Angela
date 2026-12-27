@@ -27,6 +27,10 @@ const DASHBOARD_CUSTOM_ID = 'config_select';
 const WIZARD_BUTTON_ID = 'config_wizard';
 const activeWizardSessions = new Set();
 
+export function isSetupWizardActive(userId) {
+    return activeWizardSessions.has(userId);
+}
+
 const DM_DISABLED_HELP = [
     '1. Right-click this server\'s name (mobile: tap the server name at the top).',
     '2. Open **Privacy Settings**.',

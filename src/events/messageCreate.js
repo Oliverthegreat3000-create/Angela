@@ -18,6 +18,8 @@ import {
   isValidCountingMessage,
   recordCorrectCount,
 } from '../services/countingGameService.js';
+import { replyToChat } from '../services/chatService.js';
+import { isSetupWizardActive } from '../commands/Core/configWizard.js';
 
 const MESSAGE_XP_RATE_LIMIT_ATTEMPTS = 12;
 const MESSAGE_XP_RATE_LIMIT_WINDOW_MS = 10000;
@@ -26,7 +28,15 @@ export default {
   name: Events.MessageCreate,
   async execute(message, client) {
     try {
-      if (message.author.bot || !message.guild) return;
+      if (message.author.bot || message.system) return;
+
+      if (!message.guild) {
+        // The setup wizard reads its answers from DMs; don't talk over it.
+        if (!isSetupWizardActive(message.author.id)) {
+          await replyToChat(message, client);
+        }
+        return;
+      }
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
 
@@ -38,11 +48,23 @@ export default {
       await handlePrefixCommand(message, client);
 
       await handleLeveling(message, client);
+
+      await handleMentionChat(message, client);
     } catch (error) {
       logger.error('Error in messageCreate event:', error);
     }
   }
 };
+
+async function handleMentionChat(message, client) {
+  if (!message.mentions.has(client.user, { ignoreEveryone: true, ignoreRoles: true })) return;
+  if (isMaintenanceMode() && !isBotOwner(message.author.id)) return;
+
+  const guildConfig = await getGuildConfig(client, message.guild.id);
+  if (parsePrefixCommand(message.content, guildConfig?.prefix || getCommandPrefix())) return;
+
+  await replyToChat(message, client);
+}
 
 async function handlePrefixCommand(message, client) {
   try {
